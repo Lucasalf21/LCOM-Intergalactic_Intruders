@@ -1,0 +1,121 @@
+\doxysection{video\+\_\+gr.\+h File Reference}
+\hypertarget{video__gr_8h}{}\label{video__gr_8h}\index{video\_gr.h@{video\_gr.h}}
+
+
+Functions for handling graphics operations in the system.  
+
+
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int() \mbox{\hyperlink{video__gr_8h_aa2ac3ebc7870950bab4c0fc90f113155}{set\+\_\+graphic\+\_\+mode}} (uint16\+\_\+t mode)
+\begin{DoxyCompactList}\small\item\em Sets the graphic mode. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{video__gr_8h_a5b55e6fbcabafc0d03edca6e3a7086ad}{frame\+\_\+mapping}} (uint16\+\_\+t mode, uint8\+\_\+t \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}framebuffer)
+\begin{DoxyCompactList}\small\item\em Maps the framebuffer for the specified mode. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{video__gr_8h_a976082bdd0e450900000324f5f1e9b50}{vg\+\_\+draw\+\_\+pixel}} (uint16\+\_\+t x, uint16\+\_\+t y, uint32\+\_\+t color, uint8\+\_\+t \texorpdfstring{$\ast$}{*}framebuffer)
+\begin{DoxyCompactList}\small\item\em Draws a pixel at the specified coordinates. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{video__gr_8h_a87eac24eda5445d220292c419dfe1338}{draw\+\_\+xpm\+\_\+pixmap}} (xpm\+\_\+map\+\_\+t xpm, uint16\+\_\+t x, uint16\+\_\+t y, uint8\+\_\+t \texorpdfstring{$\ast$}{*}draw\+\_\+framebuf)
+\begin{DoxyCompactList}\small\item\em Draws an XPM pixmap at the specified coordinates. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Functions for handling graphics operations in the system. 
+
+This file contains the function declarations for setting the graphic mode, mapping the framebuffer, drawing pixels, and drawing XPM pixmaps. 
+
+\doxysubsection{Function Documentation}
+\Hypertarget{video__gr_8h_a87eac24eda5445d220292c419dfe1338}\label{video__gr_8h_a87eac24eda5445d220292c419dfe1338} 
+\index{video\_gr.h@{video\_gr.h}!draw\_xpm\_pixmap@{draw\_xpm\_pixmap}}
+\index{draw\_xpm\_pixmap@{draw\_xpm\_pixmap}!video\_gr.h@{video\_gr.h}}
+\doxysubsubsection{\texorpdfstring{draw\_xpm\_pixmap()}{draw\_xpm\_pixmap()}}
+{\footnotesize\ttfamily int() draw\+\_\+xpm\+\_\+pixmap (\begin{DoxyParamCaption}\item[{xpm\+\_\+map\+\_\+t}]{xpm,  }\item[{uint16\+\_\+t}]{x,  }\item[{uint16\+\_\+t}]{y,  }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{draw\+\_\+framebuf }\end{DoxyParamCaption})}
+
+
+
+Draws an XPM pixmap at the specified coordinates. 
+
+This function draws an XPM pixmap at the specified (x, y) coordinates in the provided framebuffer.
+
+
+\begin{DoxyParams}{Parameters}
+{\em xpm} & The XPM pixmap to draw. \\
+\hline
+{\em x} & The x-\/coordinate where the pixmap will be drawn. \\
+\hline
+{\em y} & The y-\/coordinate where the pixmap will be drawn. \\
+\hline
+{\em draw\+\_\+framebuf} & Pointer to the framebuffer where the pixmap will be drawn. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{video__gr_8h_a5b55e6fbcabafc0d03edca6e3a7086ad}\label{video__gr_8h_a5b55e6fbcabafc0d03edca6e3a7086ad} 
+\index{video\_gr.h@{video\_gr.h}!frame\_mapping@{frame\_mapping}}
+\index{frame\_mapping@{frame\_mapping}!video\_gr.h@{video\_gr.h}}
+\doxysubsubsection{\texorpdfstring{frame\_mapping()}{frame\_mapping()}}
+{\footnotesize\ttfamily int() frame\+\_\+mapping (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{mode,  }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{framebuffer }\end{DoxyParamCaption})}
+
+
+
+Maps the framebuffer for the specified mode. 
+
+This function maps the framebuffer for the specified mode and provides a pointer to the framebuffer.
+
+
+\begin{DoxyParams}{Parameters}
+{\em mode} & The graphic mode for which to map the framebuffer. \\
+\hline
+{\em framebuffer} & Pointer to a variable to store the address of the mapped framebuffer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{video__gr_8h_aa2ac3ebc7870950bab4c0fc90f113155}\label{video__gr_8h_aa2ac3ebc7870950bab4c0fc90f113155} 
+\index{video\_gr.h@{video\_gr.h}!set\_graphic\_mode@{set\_graphic\_mode}}
+\index{set\_graphic\_mode@{set\_graphic\_mode}!video\_gr.h@{video\_gr.h}}
+\doxysubsubsection{\texorpdfstring{set\_graphic\_mode()}{set\_graphic\_mode()}}
+{\footnotesize\ttfamily int() set\+\_\+graphic\+\_\+mode (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{mode }\end{DoxyParamCaption})}
+
+
+
+Sets the graphic mode. 
+
+This function sets the graphic mode to the specified mode.
+
+
+\begin{DoxyParams}{Parameters}
+{\em mode} & The graphic mode to set. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{video__gr_8h_a976082bdd0e450900000324f5f1e9b50}\label{video__gr_8h_a976082bdd0e450900000324f5f1e9b50} 
+\index{video\_gr.h@{video\_gr.h}!vg\_draw\_pixel@{vg\_draw\_pixel}}
+\index{vg\_draw\_pixel@{vg\_draw\_pixel}!video\_gr.h@{video\_gr.h}}
+\doxysubsubsection{\texorpdfstring{vg\_draw\_pixel()}{vg\_draw\_pixel()}}
+{\footnotesize\ttfamily int() vg\+\_\+draw\+\_\+pixel (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{x,  }\item[{uint16\+\_\+t}]{y,  }\item[{uint32\+\_\+t}]{color,  }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{framebuffer }\end{DoxyParamCaption})}
+
+
+
+Draws a pixel at the specified coordinates. 
+
+This function draws a pixel at the specified (x, y) coordinates with the given color in the provided framebuffer.
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & The x-\/coordinate of the pixel. \\
+\hline
+{\em y} & The y-\/coordinate of the pixel. \\
+\hline
+{\em color} & The color of the pixel. \\
+\hline
+{\em framebuffer} & Pointer to the framebuffer where the pixel will be drawn. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}

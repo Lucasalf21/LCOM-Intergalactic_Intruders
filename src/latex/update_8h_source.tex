@@ -1,0 +1,79 @@
+\doxysection{update.\+h}
+\hypertarget{update_8h_source}{}\label{update_8h_source}\mbox{\hyperlink{update_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#ifndef\ UPDATE\_H}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#define\ UPDATE\_H}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <stdlib.h>}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <time.h>}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{video__gr_8h}{video\_gr.h}}"{}}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{sprite_8h}{sprite.h}}"{}}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00024\ \ \ \ \ \mbox{\hyperlink{update_8h_aa3041ae4242c0dd57a126d17505443b2a13d000b4d7dc70d90239b7430d1eb6b2}{START}},\ \ \ \ }
+\DoxyCodeLine{00025\ \ \ \ \ \mbox{\hyperlink{update_8h_aa3041ae4242c0dd57a126d17505443b2a998a6349f2dfa5b25dc096766864932f}{RULES}},\ \ \ \ }
+\DoxyCodeLine{00026\ \ \ \ \ \mbox{\hyperlink{update_8h_aa3041ae4242c0dd57a126d17505443b2a7c3b28372eab88e0810f28cca056d82b}{INGAME}},\ \ \ }
+\DoxyCodeLine{00027\ \ \ \ \ \mbox{\hyperlink{update_8h_aa3041ae4242c0dd57a126d17505443b2a42495cc178524da331d4681864c72b72}{GAMEOVER}}\ \ }
+\DoxyCodeLine{00028\ \}\ \mbox{\hyperlink{update_8h_aa3041ae4242c0dd57a126d17505443b2}{MenuState}};}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00033\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00034\ \ \ \ \ \mbox{\hyperlink{update_8h_aa51313be2faacb739a18fdeecefbac75a1061be6c3fb88d32829cba6f6b2be304}{RUNNING}},\ }
+\DoxyCodeLine{00035\ \ \ \ \ \mbox{\hyperlink{update_8h_aa51313be2faacb739a18fdeecefbac75a7a10b5d68d31711288e1fe0fa17dbf4f}{EXIT}}\ \ \ \ \ }
+\DoxyCodeLine{00036\ \}\ \mbox{\hyperlink{update_8h_aa51313be2faacb739a18fdeecefbac75}{SystemState}};}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00046\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{update_8h_a6b03d7136659afb50d5497dff6c53cfb}{move\_spaceship}}(uint8\_t\ scancode,\ int16\_t\ *x,\ int16\_t\ *y);}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00051\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{update_8h_a750d75fc6ef7d56664bf3efbe6f10227}{draw\_rules}}();}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00058\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{update_8h_acf4c2fb5ac74a10588a006c53540ad38}{create\_asteroid}}();}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00069\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{update_8h_af2b36e58119ce3d8df6a46061d48e8b8}{move\_asteroid}}(\textcolor{keywordtype}{int}\ *x,\ \textcolor{keywordtype}{int}\ *y,\ int16\_t\ *x\_ship,\ int16\_t\ *y\_ship);}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00080\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{update_8h_a2398008a3c5fd48ae44aadad23f73ae3}{check\_collision\_asteroid}}(\textcolor{keywordtype}{int}\ x\_asteroid,\ \textcolor{keywordtype}{int}\ y\_asteroid,\ int16\_t\ x\_ship,\ int16\_t\ y\_ship);}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00087\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{update_8h_a813622e8f69052332b4b47658d822946}{create\_alien}}();}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00098\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{update_8h_a5d4cd50a041ba7908181410c23b35399}{move\_alien}}(\textcolor{keywordtype}{int}\ *x,\ \textcolor{keywordtype}{int}\ *y,\ int16\_t\ *x\_ship,\ int16\_t\ *y\_ship);}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00109\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{update_8h_a56c7cf97b5d38342b8e7c113ed814e59}{check\_collision\_alien}}(\textcolor{keywordtype}{int}\ x\_alien,\ \textcolor{keywordtype}{int}\ y\_alien,\ int16\_t\ x\_ship,\ int16\_t\ y\_ship);}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00114\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{update_8h_af81ec20b940f09b58d550d8d139b5ebe}{eliminate\_alien}}();}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00125\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{update_8h_a887ee02919703c8ec40860ac250c9729}{check\_collision\_projectile}}(\textcolor{keywordtype}{int}\ x\_projectile,\ \textcolor{keywordtype}{int}\ y\_projectile,\ \textcolor{keywordtype}{int}\ x\_alien,\ \textcolor{keywordtype}{int}\ y\_alien);}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00132\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{update_8h_a29197339e547358f9ef333988ef4d4f2}{update\_state\_kbd}}(uint8\_t\ scancode);}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00137\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{update_8h_a8b6c981db3aad686de04545c1e87f33c}{draw\_menu}}();}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00146\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{update_8h_a767db3358ad703b089b6ef3ee2a3a8df}{draw\_digit}}(\textcolor{keywordtype}{int}\ digit,\ \textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y);}
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00153\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{update_8h_afd011e7c56424f96bba293494afa1f2c}{draw\_score}}(\textcolor{keywordtype}{int}\ score);}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00161\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{update_8h_a2496b6d5a66c198a113be2b2f695fe53}{double\_buffering}}(uint16\_t\ mode);}
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00166\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{update_8h_add0dc0ea68cedf21ec4ba0c352334ad7}{copy\_to\_main\_framebuf}}();}
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00171\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{update_8h_a3d385ca0396c4c2b3001371505a410e4}{draw\_background}}();}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00176\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{update_8h_a09274e99ae82fefc69ea9388bc245b8d}{refresh\_screen}}();}
+\DoxyCodeLine{00177\ }
+\DoxyCodeLine{00184\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{update_8h_a939e4c3907fee7b8db5d979350a496cc}{draw\_alien}}(\textcolor{keywordtype}{int}\ x\_ali,\ \textcolor{keywordtype}{int}\ y\_ali);}
+\DoxyCodeLine{00185\ }
+\DoxyCodeLine{00192\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{update_8h_ab80aee997cf90b525cda62cca60d03d6}{draw\_asteroid}}(\textcolor{keywordtype}{int}\ x\_ast,\ \textcolor{keywordtype}{int}\ y\_ast);}
+\DoxyCodeLine{00193\ }
+\DoxyCodeLine{00200\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{update_8h_ac765fe096570a8e85d19e43fd88fd41f}{draw\_projectile}}(\textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y);}
+\DoxyCodeLine{00201\ }
+\DoxyCodeLine{00205\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{update_8h_a1a9e293a4ff848af9e64b7e96d7207c3}{draw\_gameover\_screen}}();}
+\DoxyCodeLine{00206\ }
+\DoxyCodeLine{00214\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{update_8h_a46a314b2f055311a9b5b356ddc49391f}{draw\_final\_score}}(\textcolor{keywordtype}{int}\ score,\ \textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y);}
+\DoxyCodeLine{00215\ }
+\DoxyCodeLine{00222\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{update_8h_a4ed02b060c5adca207b5d3f4484912f9}{draw\_mouse}}(\textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y);}
+\DoxyCodeLine{00223\ }
+\DoxyCodeLine{00230\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{update_8h_acf3f20aa5cf690562fd18f4f070cdeec}{handle\_mouse\_click}}(\textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y);}
+\DoxyCodeLine{00231\ }
+\DoxyCodeLine{00232\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ UPDATE\_H\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

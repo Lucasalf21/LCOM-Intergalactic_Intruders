@@ -1,0 +1,30 @@
+\doxysection{sprite.\+h}
+\hypertarget{sprite_8h_source}{}\label{sprite_8h_source}\mbox{\hyperlink{sprite_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#ifndef\ \_SPRITE\_H\_}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#define\ \_SPRITE\_H\_}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{video__gr_8h}{video\_gr.h}}"{}}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{xpms_8h}{xpms.h}}"{}}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <stdint.h>}\ }
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00019\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00020\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{struct_sprite_a7d2d72b3ea47dab6db0ada4b36017d7a}{height}};\ \ \ \ }
+\DoxyCodeLine{00021\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{struct_sprite_a126fa60a3de74e112dc5fa7ab1809f37}{width}};\ \ \ \ \ }
+\DoxyCodeLine{00022\ \ \ \ \ uint32\_t\ *\mbox{\hyperlink{struct_sprite_a4c4d8a4338e3755baa31b5c36d97033e}{map}};\ \ \ \ \ \ }
+\DoxyCodeLine{00023\ \}\ \mbox{\hyperlink{struct_sprite}{Sprite}};\ }
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00031\ \mbox{\hyperlink{struct_sprite}{Sprite}}\ *\mbox{\hyperlink{sprite_8h_acb93792ebc27a32413e0b31624c6d9b1}{create\_sprite\_xpm}}(xpm\_map\_t\ sprite);}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00038\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{sprite_8h_a607cfeb4f019a84c346eb3bce9da0420}{destroy\_sprite}}(\mbox{\hyperlink{struct_sprite}{Sprite}}\ *sprite);}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00045\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{sprite_8h_a834200084177d31e41dd9b28754a3312}{setup\_sprites}}();}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00056\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{sprite_8h_a5c1d7c53c55140a16f9f6ff9d96fda04}{draw\_sprite\_xpm}}(\mbox{\hyperlink{struct_sprite}{Sprite}}\ *sprite,\ \textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y,\ uint8\_t\ *framebuffer);}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00063\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{sprite_8h_ae69390a045297bf7aa29fd523660f9aa}{unset\_sprites}}();}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_SPRITE\_H\_}}
+
+\end{DoxyCode}

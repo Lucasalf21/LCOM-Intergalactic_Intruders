@@ -1,0 +1,484 @@
+\doxysection{update.\+h File Reference}
+\hypertarget{update_8h}{}\label{update_8h}\index{update.h@{update.h}}
+
+
+Functions and states for the game update logic.  
+
+
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$time.\+h$>$}\newline
+{\ttfamily \#include "{}video\+\_\+gr.\+h"{}}\newline
+{\ttfamily \#include "{}sprite.\+h"{}}\newline
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{update_8h_aa3041ae4242c0dd57a126d17505443b2}{Menu\+State}} \{ \mbox{\hyperlink{update_8h_aa3041ae4242c0dd57a126d17505443b2a13d000b4d7dc70d90239b7430d1eb6b2}{START}}
+, \mbox{\hyperlink{update_8h_aa3041ae4242c0dd57a126d17505443b2a998a6349f2dfa5b25dc096766864932f}{RULES}}
+, \mbox{\hyperlink{update_8h_aa3041ae4242c0dd57a126d17505443b2a7c3b28372eab88e0810f28cca056d82b}{INGAME}}
+, \mbox{\hyperlink{update_8h_aa3041ae4242c0dd57a126d17505443b2a42495cc178524da331d4681864c72b72}{GAMEOVER}}
+ \}
+\begin{DoxyCompactList}\small\item\em Enum representing the different menu states. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{update_8h_aa51313be2faacb739a18fdeecefbac75}{System\+State}} \{ \mbox{\hyperlink{update_8h_aa51313be2faacb739a18fdeecefbac75a1061be6c3fb88d32829cba6f6b2be304}{RUNNING}}
+, \mbox{\hyperlink{update_8h_aa51313be2faacb739a18fdeecefbac75a7a10b5d68d31711288e1fe0fa17dbf4f}{EXIT}}
+ \}
+\begin{DoxyCompactList}\small\item\em Enum representing the different system states. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{update_8h_a6b03d7136659afb50d5497dff6c53cfb}{move\+\_\+spaceship}} (uint8\+\_\+t scancode, int16\+\_\+t \texorpdfstring{$\ast$}{*}x, int16\+\_\+t \texorpdfstring{$\ast$}{*}y)
+\begin{DoxyCompactList}\small\item\em Moves the spaceship based on the scancode input. \end{DoxyCompactList}\item 
+\Hypertarget{update_8h_a750d75fc6ef7d56664bf3efbe6f10227}\label{update_8h_a750d75fc6ef7d56664bf3efbe6f10227} 
+void {\bfseries draw\+\_\+rules} ()
+\begin{DoxyCompactList}\small\item\em Draws the rules on the screen. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{update_8h_acf4c2fb5ac74a10588a006c53540ad38}{create\+\_\+asteroid}} ()
+\begin{DoxyCompactList}\small\item\em Creates an asteroid at a random position. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{update_8h_af2b36e58119ce3d8df6a46061d48e8b8}{move\+\_\+asteroid}} (int \texorpdfstring{$\ast$}{*}x, int \texorpdfstring{$\ast$}{*}y, int16\+\_\+t \texorpdfstring{$\ast$}{*}x\+\_\+ship, int16\+\_\+t \texorpdfstring{$\ast$}{*}y\+\_\+ship)
+\begin{DoxyCompactList}\small\item\em Moves the asteroid and checks for collisions with the spaceship. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{update_8h_a2398008a3c5fd48ae44aadad23f73ae3}{check\+\_\+collision\+\_\+asteroid}} (int x\+\_\+asteroid, int y\+\_\+asteroid, int16\+\_\+t x\+\_\+ship, int16\+\_\+t y\+\_\+ship)
+\begin{DoxyCompactList}\small\item\em Checks if an asteroid has collided with the spaceship. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{update_8h_a813622e8f69052332b4b47658d822946}{create\+\_\+alien}} ()
+\begin{DoxyCompactList}\small\item\em Creates an alien at a random position. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{update_8h_a5d4cd50a041ba7908181410c23b35399}{move\+\_\+alien}} (int \texorpdfstring{$\ast$}{*}x, int \texorpdfstring{$\ast$}{*}y, int16\+\_\+t \texorpdfstring{$\ast$}{*}x\+\_\+ship, int16\+\_\+t \texorpdfstring{$\ast$}{*}y\+\_\+ship)
+\begin{DoxyCompactList}\small\item\em Moves the alien and checks for collisions with the spaceship. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{update_8h_a56c7cf97b5d38342b8e7c113ed814e59}{check\+\_\+collision\+\_\+alien}} (int x\+\_\+alien, int y\+\_\+alien, int16\+\_\+t x\+\_\+ship, int16\+\_\+t y\+\_\+ship)
+\begin{DoxyCompactList}\small\item\em Checks if an alien has collided with the spaceship. \end{DoxyCompactList}\item 
+\Hypertarget{update_8h_af81ec20b940f09b58d550d8d139b5ebe}\label{update_8h_af81ec20b940f09b58d550d8d139b5ebe} 
+void {\bfseries eliminate\+\_\+alien} ()
+\begin{DoxyCompactList}\small\item\em Eliminates the alien by removing it from the game. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{update_8h_a887ee02919703c8ec40860ac250c9729}{check\+\_\+collision\+\_\+projectile}} (int x\+\_\+projectile, int y\+\_\+projectile, int x\+\_\+alien, int y\+\_\+alien)
+\begin{DoxyCompactList}\small\item\em Checks if a projectile has collided with an alien. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{update_8h_a29197339e547358f9ef333988ef4d4f2}{update\+\_\+state\+\_\+kbd}} (uint8\+\_\+t scancode)
+\begin{DoxyCompactList}\small\item\em Updates the game state based on keyboard input. \end{DoxyCompactList}\item 
+\Hypertarget{update_8h_a8b6c981db3aad686de04545c1e87f33c}\label{update_8h_a8b6c981db3aad686de04545c1e87f33c} 
+void {\bfseries draw\+\_\+menu} ()
+\begin{DoxyCompactList}\small\item\em Draws the game menu on the screen. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{update_8h_a767db3358ad703b089b6ef3ee2a3a8df}{draw\+\_\+digit}} (int digit, int x, int y)
+\begin{DoxyCompactList}\small\item\em Draws a single digit at the specified position. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{update_8h_afd011e7c56424f96bba293494afa1f2c}{draw\+\_\+score}} (int score)
+\begin{DoxyCompactList}\small\item\em Draws the current score on the screen. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{update_8h_a2496b6d5a66c198a113be2b2f695fe53}{double\+\_\+buffering}} (uint16\+\_\+t mode)
+\begin{DoxyCompactList}\small\item\em Initializes double buffering for the specified video mode. \end{DoxyCompactList}\item 
+\Hypertarget{update_8h_add0dc0ea68cedf21ec4ba0c352334ad7}\label{update_8h_add0dc0ea68cedf21ec4ba0c352334ad7} 
+void {\bfseries copy\+\_\+to\+\_\+main\+\_\+framebuf} ()
+\begin{DoxyCompactList}\small\item\em Copies the content from the double buffer to the main framebuffer. \end{DoxyCompactList}\item 
+\Hypertarget{update_8h_a3d385ca0396c4c2b3001371505a410e4}\label{update_8h_a3d385ca0396c4c2b3001371505a410e4} 
+void {\bfseries draw\+\_\+background} ()
+\begin{DoxyCompactList}\small\item\em Draws the background on the screen. \end{DoxyCompactList}\item 
+\Hypertarget{update_8h_a09274e99ae82fefc69ea9388bc245b8d}\label{update_8h_a09274e99ae82fefc69ea9388bc245b8d} 
+void {\bfseries refresh\+\_\+screen} ()
+\begin{DoxyCompactList}\small\item\em Refreshes the screen by updating the display. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{update_8h_a939e4c3907fee7b8db5d979350a496cc}{draw\+\_\+alien}} (int x\+\_\+ali, int y\+\_\+ali)
+\begin{DoxyCompactList}\small\item\em Draws an alien at the specified position. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{update_8h_ab80aee997cf90b525cda62cca60d03d6}{draw\+\_\+asteroid}} (int x\+\_\+ast, int y\+\_\+ast)
+\begin{DoxyCompactList}\small\item\em Draws an asteroid at the specified position. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{update_8h_ac765fe096570a8e85d19e43fd88fd41f}{draw\+\_\+projectile}} (int x, int y)
+\begin{DoxyCompactList}\small\item\em Draws a projectile at the specified position. \end{DoxyCompactList}\item 
+\Hypertarget{update_8h_a1a9e293a4ff848af9e64b7e96d7207c3}\label{update_8h_a1a9e293a4ff848af9e64b7e96d7207c3} 
+void {\bfseries draw\+\_\+gameover\+\_\+screen} ()
+\begin{DoxyCompactList}\small\item\em Draws the game over screen. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{update_8h_a46a314b2f055311a9b5b356ddc49391f}{draw\+\_\+final\+\_\+score}} (int score, int x, int y)
+\begin{DoxyCompactList}\small\item\em Draws the final score at the specified position. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{update_8h_a4ed02b060c5adca207b5d3f4484912f9}{draw\+\_\+mouse}} (int x, int y)
+\begin{DoxyCompactList}\small\item\em Draws the mouse cursor at the specified position. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{update_8h_acf3f20aa5cf690562fd18f4f070cdeec}{handle\+\_\+mouse\+\_\+click}} (int x, int y)
+\begin{DoxyCompactList}\small\item\em Handles mouse clicks at the specified position. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Functions and states for the game update logic. 
+
+This file contains the function declarations and state definitions for handling game updates, drawing elements on the screen, and managing the game state. 
+
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{update_8h_aa3041ae4242c0dd57a126d17505443b2}\label{update_8h_aa3041ae4242c0dd57a126d17505443b2} 
+\index{update.h@{update.h}!MenuState@{MenuState}}
+\index{MenuState@{MenuState}!update.h@{update.h}}
+\doxysubsubsection{\texorpdfstring{MenuState}{MenuState}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{update_8h_aa3041ae4242c0dd57a126d17505443b2}{Menu\+State}}}
+
+
+
+Enum representing the different menu states. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{START@{START}!update.h@{update.h}}\index{update.h@{update.h}!START@{START}}}\Hypertarget{update_8h_aa3041ae4242c0dd57a126d17505443b2a13d000b4d7dc70d90239b7430d1eb6b2}\label{update_8h_aa3041ae4242c0dd57a126d17505443b2a13d000b4d7dc70d90239b7430d1eb6b2} 
+START&Start menu state. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RULES@{RULES}!update.h@{update.h}}\index{update.h@{update.h}!RULES@{RULES}}}\Hypertarget{update_8h_aa3041ae4242c0dd57a126d17505443b2a998a6349f2dfa5b25dc096766864932f}\label{update_8h_aa3041ae4242c0dd57a126d17505443b2a998a6349f2dfa5b25dc096766864932f} 
+RULES&Rules menu state. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{INGAME@{INGAME}!update.h@{update.h}}\index{update.h@{update.h}!INGAME@{INGAME}}}\Hypertarget{update_8h_aa3041ae4242c0dd57a126d17505443b2a7c3b28372eab88e0810f28cca056d82b}\label{update_8h_aa3041ae4242c0dd57a126d17505443b2a7c3b28372eab88e0810f28cca056d82b} 
+INGAME&In-\/game state. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GAMEOVER@{GAMEOVER}!update.h@{update.h}}\index{update.h@{update.h}!GAMEOVER@{GAMEOVER}}}\Hypertarget{update_8h_aa3041ae4242c0dd57a126d17505443b2a42495cc178524da331d4681864c72b72}\label{update_8h_aa3041ae4242c0dd57a126d17505443b2a42495cc178524da331d4681864c72b72} 
+GAMEOVER&Game over state. \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{update_8h_aa51313be2faacb739a18fdeecefbac75}\label{update_8h_aa51313be2faacb739a18fdeecefbac75} 
+\index{update.h@{update.h}!SystemState@{SystemState}}
+\index{SystemState@{SystemState}!update.h@{update.h}}
+\doxysubsubsection{\texorpdfstring{SystemState}{SystemState}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{update_8h_aa51313be2faacb739a18fdeecefbac75}{System\+State}}}
+
+
+
+Enum representing the different system states. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RUNNING@{RUNNING}!update.h@{update.h}}\index{update.h@{update.h}!RUNNING@{RUNNING}}}\Hypertarget{update_8h_aa51313be2faacb739a18fdeecefbac75a1061be6c3fb88d32829cba6f6b2be304}\label{update_8h_aa51313be2faacb739a18fdeecefbac75a1061be6c3fb88d32829cba6f6b2be304} 
+RUNNING&System is running. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{EXIT@{EXIT}!update.h@{update.h}}\index{update.h@{update.h}!EXIT@{EXIT}}}\Hypertarget{update_8h_aa51313be2faacb739a18fdeecefbac75a7a10b5d68d31711288e1fe0fa17dbf4f}\label{update_8h_aa51313be2faacb739a18fdeecefbac75a7a10b5d68d31711288e1fe0fa17dbf4f} 
+EXIT&System is exiting. \\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{update_8h_a56c7cf97b5d38342b8e7c113ed814e59}\label{update_8h_a56c7cf97b5d38342b8e7c113ed814e59} 
+\index{update.h@{update.h}!check\_collision\_alien@{check\_collision\_alien}}
+\index{check\_collision\_alien@{check\_collision\_alien}!update.h@{update.h}}
+\doxysubsubsection{\texorpdfstring{check\_collision\_alien()}{check\_collision\_alien()}}
+{\footnotesize\ttfamily bool check\+\_\+collision\+\_\+alien (\begin{DoxyParamCaption}\item[{int}]{x\+\_\+alien,  }\item[{int}]{y\+\_\+alien,  }\item[{int16\+\_\+t}]{x\+\_\+ship,  }\item[{int16\+\_\+t}]{y\+\_\+ship }\end{DoxyParamCaption})}
+
+
+
+Checks if an alien has collided with the spaceship. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x\+\_\+alien} & The x-\/coordinate of the alien. \\
+\hline
+{\em y\+\_\+alien} & The y-\/coordinate of the alien. \\
+\hline
+{\em x\+\_\+ship} & The x-\/coordinate of the spaceship. \\
+\hline
+{\em y\+\_\+ship} & The y-\/coordinate of the spaceship. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if there is a collision, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{update_8h_a2398008a3c5fd48ae44aadad23f73ae3}\label{update_8h_a2398008a3c5fd48ae44aadad23f73ae3} 
+\index{update.h@{update.h}!check\_collision\_asteroid@{check\_collision\_asteroid}}
+\index{check\_collision\_asteroid@{check\_collision\_asteroid}!update.h@{update.h}}
+\doxysubsubsection{\texorpdfstring{check\_collision\_asteroid()}{check\_collision\_asteroid()}}
+{\footnotesize\ttfamily bool check\+\_\+collision\+\_\+asteroid (\begin{DoxyParamCaption}\item[{int}]{x\+\_\+asteroid,  }\item[{int}]{y\+\_\+asteroid,  }\item[{int16\+\_\+t}]{x\+\_\+ship,  }\item[{int16\+\_\+t}]{y\+\_\+ship }\end{DoxyParamCaption})}
+
+
+
+Checks if an asteroid has collided with the spaceship. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x\+\_\+asteroid} & The x-\/coordinate of the asteroid. \\
+\hline
+{\em y\+\_\+asteroid} & The y-\/coordinate of the asteroid. \\
+\hline
+{\em x\+\_\+ship} & The x-\/coordinate of the spaceship. \\
+\hline
+{\em y\+\_\+ship} & The y-\/coordinate of the spaceship. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if there is a collision, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{update_8h_a887ee02919703c8ec40860ac250c9729}\label{update_8h_a887ee02919703c8ec40860ac250c9729} 
+\index{update.h@{update.h}!check\_collision\_projectile@{check\_collision\_projectile}}
+\index{check\_collision\_projectile@{check\_collision\_projectile}!update.h@{update.h}}
+\doxysubsubsection{\texorpdfstring{check\_collision\_projectile()}{check\_collision\_projectile()}}
+{\footnotesize\ttfamily bool check\+\_\+collision\+\_\+projectile (\begin{DoxyParamCaption}\item[{int}]{x\+\_\+projectile,  }\item[{int}]{y\+\_\+projectile,  }\item[{int}]{x\+\_\+alien,  }\item[{int}]{y\+\_\+alien }\end{DoxyParamCaption})}
+
+
+
+Checks if a projectile has collided with an alien. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x\+\_\+projectile} & The x-\/coordinate of the projectile. \\
+\hline
+{\em y\+\_\+projectile} & The y-\/coordinate of the projectile. \\
+\hline
+{\em x\+\_\+alien} & The x-\/coordinate of the alien. \\
+\hline
+{\em y\+\_\+alien} & The y-\/coordinate of the alien. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if there is a collision, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{update_8h_a813622e8f69052332b4b47658d822946}\label{update_8h_a813622e8f69052332b4b47658d822946} 
+\index{update.h@{update.h}!create\_alien@{create\_alien}}
+\index{create\_alien@{create\_alien}!update.h@{update.h}}
+\doxysubsubsection{\texorpdfstring{create\_alien()}{create\_alien()}}
+{\footnotesize\ttfamily int create\+\_\+alien (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Creates an alien at a random position. 
+
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{update_8h_acf4c2fb5ac74a10588a006c53540ad38}\label{update_8h_acf4c2fb5ac74a10588a006c53540ad38} 
+\index{update.h@{update.h}!create\_asteroid@{create\_asteroid}}
+\index{create\_asteroid@{create\_asteroid}!update.h@{update.h}}
+\doxysubsubsection{\texorpdfstring{create\_asteroid()}{create\_asteroid()}}
+{\footnotesize\ttfamily int create\+\_\+asteroid (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Creates an asteroid at a random position. 
+
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{update_8h_a2496b6d5a66c198a113be2b2f695fe53}\label{update_8h_a2496b6d5a66c198a113be2b2f695fe53} 
+\index{update.h@{update.h}!double\_buffering@{double\_buffering}}
+\index{double\_buffering@{double\_buffering}!update.h@{update.h}}
+\doxysubsubsection{\texorpdfstring{double\_buffering()}{double\_buffering()}}
+{\footnotesize\ttfamily int double\+\_\+buffering (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{mode }\end{DoxyParamCaption})}
+
+
+
+Initializes double buffering for the specified video mode. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em mode} & The video mode to initialize double buffering for. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{update_8h_a939e4c3907fee7b8db5d979350a496cc}\label{update_8h_a939e4c3907fee7b8db5d979350a496cc} 
+\index{update.h@{update.h}!draw\_alien@{draw\_alien}}
+\index{draw\_alien@{draw\_alien}!update.h@{update.h}}
+\doxysubsubsection{\texorpdfstring{draw\_alien()}{draw\_alien()}}
+{\footnotesize\ttfamily void draw\+\_\+alien (\begin{DoxyParamCaption}\item[{int}]{x\+\_\+ali,  }\item[{int}]{y\+\_\+ali }\end{DoxyParamCaption})}
+
+
+
+Draws an alien at the specified position. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x\+\_\+ali} & The x-\/coordinate to draw the alien at. \\
+\hline
+{\em y\+\_\+ali} & The y-\/coordinate to draw the alien at. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{update_8h_ab80aee997cf90b525cda62cca60d03d6}\label{update_8h_ab80aee997cf90b525cda62cca60d03d6} 
+\index{update.h@{update.h}!draw\_asteroid@{draw\_asteroid}}
+\index{draw\_asteroid@{draw\_asteroid}!update.h@{update.h}}
+\doxysubsubsection{\texorpdfstring{draw\_asteroid()}{draw\_asteroid()}}
+{\footnotesize\ttfamily void draw\+\_\+asteroid (\begin{DoxyParamCaption}\item[{int}]{x\+\_\+ast,  }\item[{int}]{y\+\_\+ast }\end{DoxyParamCaption})}
+
+
+
+Draws an asteroid at the specified position. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x\+\_\+ast} & The x-\/coordinate to draw the asteroid at. \\
+\hline
+{\em y\+\_\+ast} & The y-\/coordinate to draw the asteroid at. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{update_8h_a767db3358ad703b089b6ef3ee2a3a8df}\label{update_8h_a767db3358ad703b089b6ef3ee2a3a8df} 
+\index{update.h@{update.h}!draw\_digit@{draw\_digit}}
+\index{draw\_digit@{draw\_digit}!update.h@{update.h}}
+\doxysubsubsection{\texorpdfstring{draw\_digit()}{draw\_digit()}}
+{\footnotesize\ttfamily void draw\+\_\+digit (\begin{DoxyParamCaption}\item[{int}]{digit,  }\item[{int}]{x,  }\item[{int}]{y }\end{DoxyParamCaption})}
+
+
+
+Draws a single digit at the specified position. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em digit} & The digit to draw. \\
+\hline
+{\em x} & The x-\/coordinate to draw the digit at. \\
+\hline
+{\em y} & The y-\/coordinate to draw the digit at. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{update_8h_a46a314b2f055311a9b5b356ddc49391f}\label{update_8h_a46a314b2f055311a9b5b356ddc49391f} 
+\index{update.h@{update.h}!draw\_final\_score@{draw\_final\_score}}
+\index{draw\_final\_score@{draw\_final\_score}!update.h@{update.h}}
+\doxysubsubsection{\texorpdfstring{draw\_final\_score()}{draw\_final\_score()}}
+{\footnotesize\ttfamily void draw\+\_\+final\+\_\+score (\begin{DoxyParamCaption}\item[{int}]{score,  }\item[{int}]{x,  }\item[{int}]{y }\end{DoxyParamCaption})}
+
+
+
+Draws the final score at the specified position. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em score} & The final score to draw. \\
+\hline
+{\em x} & The x-\/coordinate to draw the score at. \\
+\hline
+{\em y} & The y-\/coordinate to draw the score at. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{update_8h_a4ed02b060c5adca207b5d3f4484912f9}\label{update_8h_a4ed02b060c5adca207b5d3f4484912f9} 
+\index{update.h@{update.h}!draw\_mouse@{draw\_mouse}}
+\index{draw\_mouse@{draw\_mouse}!update.h@{update.h}}
+\doxysubsubsection{\texorpdfstring{draw\_mouse()}{draw\_mouse()}}
+{\footnotesize\ttfamily void draw\+\_\+mouse (\begin{DoxyParamCaption}\item[{int}]{x,  }\item[{int}]{y }\end{DoxyParamCaption})}
+
+
+
+Draws the mouse cursor at the specified position. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & The x-\/coordinate to draw the mouse cursor at. \\
+\hline
+{\em y} & The y-\/coordinate to draw the mouse cursor at. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{update_8h_ac765fe096570a8e85d19e43fd88fd41f}\label{update_8h_ac765fe096570a8e85d19e43fd88fd41f} 
+\index{update.h@{update.h}!draw\_projectile@{draw\_projectile}}
+\index{draw\_projectile@{draw\_projectile}!update.h@{update.h}}
+\doxysubsubsection{\texorpdfstring{draw\_projectile()}{draw\_projectile()}}
+{\footnotesize\ttfamily void draw\+\_\+projectile (\begin{DoxyParamCaption}\item[{int}]{x,  }\item[{int}]{y }\end{DoxyParamCaption})}
+
+
+
+Draws a projectile at the specified position. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & The x-\/coordinate to draw the projectile at. \\
+\hline
+{\em y} & The y-\/coordinate to draw the projectile at. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{update_8h_afd011e7c56424f96bba293494afa1f2c}\label{update_8h_afd011e7c56424f96bba293494afa1f2c} 
+\index{update.h@{update.h}!draw\_score@{draw\_score}}
+\index{draw\_score@{draw\_score}!update.h@{update.h}}
+\doxysubsubsection{\texorpdfstring{draw\_score()}{draw\_score()}}
+{\footnotesize\ttfamily void draw\+\_\+score (\begin{DoxyParamCaption}\item[{int}]{score }\end{DoxyParamCaption})}
+
+
+
+Draws the current score on the screen. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em score} & The score to draw. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{update_8h_acf3f20aa5cf690562fd18f4f070cdeec}\label{update_8h_acf3f20aa5cf690562fd18f4f070cdeec} 
+\index{update.h@{update.h}!handle\_mouse\_click@{handle\_mouse\_click}}
+\index{handle\_mouse\_click@{handle\_mouse\_click}!update.h@{update.h}}
+\doxysubsubsection{\texorpdfstring{handle\_mouse\_click()}{handle\_mouse\_click()}}
+{\footnotesize\ttfamily void handle\+\_\+mouse\+\_\+click (\begin{DoxyParamCaption}\item[{int}]{x,  }\item[{int}]{y }\end{DoxyParamCaption})}
+
+
+
+Handles mouse clicks at the specified position. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & The x-\/coordinate where the mouse was clicked. \\
+\hline
+{\em y} & The y-\/coordinate where the mouse was clicked. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{update_8h_a5d4cd50a041ba7908181410c23b35399}\label{update_8h_a5d4cd50a041ba7908181410c23b35399} 
+\index{update.h@{update.h}!move\_alien@{move\_alien}}
+\index{move\_alien@{move\_alien}!update.h@{update.h}}
+\doxysubsubsection{\texorpdfstring{move\_alien()}{move\_alien()}}
+{\footnotesize\ttfamily int move\+\_\+alien (\begin{DoxyParamCaption}\item[{int \texorpdfstring{$\ast$}{*}}]{x,  }\item[{int \texorpdfstring{$\ast$}{*}}]{y,  }\item[{int16\+\_\+t \texorpdfstring{$\ast$}{*}}]{x\+\_\+ship,  }\item[{int16\+\_\+t \texorpdfstring{$\ast$}{*}}]{y\+\_\+ship }\end{DoxyParamCaption})}
+
+
+
+Moves the alien and checks for collisions with the spaceship. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & Pointer to the x-\/coordinate of the alien. \\
+\hline
+{\em y} & Pointer to the y-\/coordinate of the alien. \\
+\hline
+{\em x\+\_\+ship} & Pointer to the x-\/coordinate of the spaceship. \\
+\hline
+{\em y\+\_\+ship} & Pointer to the y-\/coordinate of the spaceship. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{update_8h_af2b36e58119ce3d8df6a46061d48e8b8}\label{update_8h_af2b36e58119ce3d8df6a46061d48e8b8} 
+\index{update.h@{update.h}!move\_asteroid@{move\_asteroid}}
+\index{move\_asteroid@{move\_asteroid}!update.h@{update.h}}
+\doxysubsubsection{\texorpdfstring{move\_asteroid()}{move\_asteroid()}}
+{\footnotesize\ttfamily int move\+\_\+asteroid (\begin{DoxyParamCaption}\item[{int \texorpdfstring{$\ast$}{*}}]{x,  }\item[{int \texorpdfstring{$\ast$}{*}}]{y,  }\item[{int16\+\_\+t \texorpdfstring{$\ast$}{*}}]{x\+\_\+ship,  }\item[{int16\+\_\+t \texorpdfstring{$\ast$}{*}}]{y\+\_\+ship }\end{DoxyParamCaption})}
+
+
+
+Moves the asteroid and checks for collisions with the spaceship. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & Pointer to the x-\/coordinate of the asteroid. \\
+\hline
+{\em y} & Pointer to the y-\/coordinate of the asteroid. \\
+\hline
+{\em x\+\_\+ship} & Pointer to the x-\/coordinate of the spaceship. \\
+\hline
+{\em y\+\_\+ship} & Pointer to the y-\/coordinate of the spaceship. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{update_8h_a6b03d7136659afb50d5497dff6c53cfb}\label{update_8h_a6b03d7136659afb50d5497dff6c53cfb} 
+\index{update.h@{update.h}!move\_spaceship@{move\_spaceship}}
+\index{move\_spaceship@{move\_spaceship}!update.h@{update.h}}
+\doxysubsubsection{\texorpdfstring{move\_spaceship()}{move\_spaceship()}}
+{\footnotesize\ttfamily int move\+\_\+spaceship (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{scancode,  }\item[{int16\+\_\+t \texorpdfstring{$\ast$}{*}}]{x,  }\item[{int16\+\_\+t \texorpdfstring{$\ast$}{*}}]{y }\end{DoxyParamCaption})}
+
+
+
+Moves the spaceship based on the scancode input. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em scancode} & The keyboard scancode indicating the direction to move. \\
+\hline
+{\em x} & Pointer to the x-\/coordinate of the spaceship. \\
+\hline
+{\em y} & Pointer to the y-\/coordinate of the spaceship. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{update_8h_a29197339e547358f9ef333988ef4d4f2}\label{update_8h_a29197339e547358f9ef333988ef4d4f2} 
+\index{update.h@{update.h}!update\_state\_kbd@{update\_state\_kbd}}
+\index{update\_state\_kbd@{update\_state\_kbd}!update.h@{update.h}}
+\doxysubsubsection{\texorpdfstring{update\_state\_kbd()}{update\_state\_kbd()}}
+{\footnotesize\ttfamily void update\+\_\+state\+\_\+kbd (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{scancode }\end{DoxyParamCaption})}
+
+
+
+Updates the game state based on keyboard input. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em scancode} & The keyboard scancode indicating the input. \\
+\hline
+\end{DoxyParams}

@@ -1,0 +1,165 @@
+\doxysection{mouse.\+h File Reference}
+\hypertarget{mouse_8h}{}\label{mouse_8h}\index{mouse.h@{mouse.h}}
+
+
+Functions for handling mouse interrupts and commands.  
+
+
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int() \mbox{\hyperlink{mouse_8h_a20285aed4b3ef45812cd967532dd09db}{mouse\+\_\+subscribe\+\_\+int}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}bit\+\_\+no)
+\begin{DoxyCompactList}\small\item\em Subscribes to mouse interrupts. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{mouse_8h_a3ecf823d80520009ae5e0d76ae40a3c3}{mouse\+\_\+unsubscribe\+\_\+int}} ()
+\begin{DoxyCompactList}\small\item\em Unsubscribes from mouse interrupts. \end{DoxyCompactList}\item 
+void() \mbox{\hyperlink{mouse_8h_a210374b50462acdedab00df64d5cea3c}{mouse\+\_\+ih}} ()
+\begin{DoxyCompactList}\small\item\em Mouse interrupt handler. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{mouse_8h_ab0c5257758b422f54d0284eadc110879}{m\+\_\+read\+\_\+command\+\_\+output}} (uint8\+\_\+t port, uint8\+\_\+t \texorpdfstring{$\ast$}{*}output)
+\begin{DoxyCompactList}\small\item\em Reads a command output from the specified port. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{mouse_8h_afeae6f1d61aac992bb0d8d014199b4ac}{m\+\_\+write\+\_\+command\+\_\+output}} (uint8\+\_\+t port, uint8\+\_\+t commandbyte)
+\begin{DoxyCompactList}\small\item\em Writes a command byte to the specified port. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{mouse_8h_a51cd315c053d811ad515e0e1fdb45f31}{send\+\_\+mouse\+\_\+command}} (uint8\+\_\+t command)
+\begin{DoxyCompactList}\small\item\em Sends a command to the mouse. \end{DoxyCompactList}\item 
+void() \mbox{\hyperlink{mouse_8h_a2e235868a79d1a554279c352e8a19f59}{mouse\+\_\+bytes\+\_\+to\+\_\+packet}} ()
+\begin{DoxyCompactList}\small\item\em Converts mouse bytes to a packet structure. \end{DoxyCompactList}\item 
+void() \mbox{\hyperlink{mouse_8h_a096556d23f9016566c429ce2cb3df6fe}{sync\+\_\+mouse}} ()
+\begin{DoxyCompactList}\small\item\em Synchronizes the mouse with the host. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Functions for handling mouse interrupts and commands. 
+
+This file contains the function declarations for subscribing to mouse interrupts, handling mouse interrupts, and reading/writing commands to the mouse controller. 
+
+\doxysubsection{Function Documentation}
+\Hypertarget{mouse_8h_ab0c5257758b422f54d0284eadc110879}\label{mouse_8h_ab0c5257758b422f54d0284eadc110879} 
+\index{mouse.h@{mouse.h}!m\_read\_command\_output@{m\_read\_command\_output}}
+\index{m\_read\_command\_output@{m\_read\_command\_output}!mouse.h@{mouse.h}}
+\doxysubsubsection{\texorpdfstring{m\_read\_command\_output()}{m\_read\_command\_output()}}
+{\footnotesize\ttfamily int() m\+\_\+read\+\_\+command\+\_\+output (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{port,  }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{output }\end{DoxyParamCaption})}
+
+
+
+Reads a command output from the specified port. 
+
+This function reads a command output from the specified port and stores it in the output variable.
+
+
+\begin{DoxyParams}{Parameters}
+{\em port} & The port to read the command output from. \\
+\hline
+{\em output} & Pointer to a variable to store the read output. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{mouse_8h_afeae6f1d61aac992bb0d8d014199b4ac}\label{mouse_8h_afeae6f1d61aac992bb0d8d014199b4ac} 
+\index{mouse.h@{mouse.h}!m\_write\_command\_output@{m\_write\_command\_output}}
+\index{m\_write\_command\_output@{m\_write\_command\_output}!mouse.h@{mouse.h}}
+\doxysubsubsection{\texorpdfstring{m\_write\_command\_output()}{m\_write\_command\_output()}}
+{\footnotesize\ttfamily int() m\+\_\+write\+\_\+command\+\_\+output (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{port,  }\item[{uint8\+\_\+t}]{commandbyte }\end{DoxyParamCaption})}
+
+
+
+Writes a command byte to the specified port. 
+
+This function writes a command byte to the specified port.
+
+
+\begin{DoxyParams}{Parameters}
+{\em port} & The port to write the command byte to. \\
+\hline
+{\em commandbyte} & The command byte to write. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{mouse_8h_a2e235868a79d1a554279c352e8a19f59}\label{mouse_8h_a2e235868a79d1a554279c352e8a19f59} 
+\index{mouse.h@{mouse.h}!mouse\_bytes\_to\_packet@{mouse\_bytes\_to\_packet}}
+\index{mouse\_bytes\_to\_packet@{mouse\_bytes\_to\_packet}!mouse.h@{mouse.h}}
+\doxysubsubsection{\texorpdfstring{mouse\_bytes\_to\_packet()}{mouse\_bytes\_to\_packet()}}
+{\footnotesize\ttfamily void() mouse\+\_\+bytes\+\_\+to\+\_\+packet (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Converts mouse bytes to a packet structure. 
+
+This function processes the raw bytes from the mouse and converts them into a structured packet. \Hypertarget{mouse_8h_a210374b50462acdedab00df64d5cea3c}\label{mouse_8h_a210374b50462acdedab00df64d5cea3c} 
+\index{mouse.h@{mouse.h}!mouse\_ih@{mouse\_ih}}
+\index{mouse\_ih@{mouse\_ih}!mouse.h@{mouse.h}}
+\doxysubsubsection{\texorpdfstring{mouse\_ih()}{mouse\_ih()}}
+{\footnotesize\ttfamily void() mouse\+\_\+ih (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Mouse interrupt handler. 
+
+This function is the interrupt handler for mouse interrupts. It should be called whenever a mouse interrupt occurs. \Hypertarget{mouse_8h_a20285aed4b3ef45812cd967532dd09db}\label{mouse_8h_a20285aed4b3ef45812cd967532dd09db} 
+\index{mouse.h@{mouse.h}!mouse\_subscribe\_int@{mouse\_subscribe\_int}}
+\index{mouse\_subscribe\_int@{mouse\_subscribe\_int}!mouse.h@{mouse.h}}
+\doxysubsubsection{\texorpdfstring{mouse\_subscribe\_int()}{mouse\_subscribe\_int()}}
+{\footnotesize\ttfamily int() mouse\+\_\+subscribe\+\_\+int (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{bit\+\_\+no }\end{DoxyParamCaption})}
+
+
+
+Subscribes to mouse interrupts. 
+
+This function subscribes to mouse interrupts and enables notifications via the bit number specified.
+
+
+\begin{DoxyParams}{Parameters}
+{\em bit\+\_\+no} & Pointer to a variable to store the bit number to be set in the interrupt mask upon an interrupt. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{mouse_8h_a3ecf823d80520009ae5e0d76ae40a3c3}\label{mouse_8h_a3ecf823d80520009ae5e0d76ae40a3c3} 
+\index{mouse.h@{mouse.h}!mouse\_unsubscribe\_int@{mouse\_unsubscribe\_int}}
+\index{mouse\_unsubscribe\_int@{mouse\_unsubscribe\_int}!mouse.h@{mouse.h}}
+\doxysubsubsection{\texorpdfstring{mouse\_unsubscribe\_int()}{mouse\_unsubscribe\_int()}}
+{\footnotesize\ttfamily int() mouse\+\_\+unsubscribe\+\_\+int (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Unsubscribes from mouse interrupts. 
+
+This function unsubscribes from mouse interrupts.
+
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{mouse_8h_a51cd315c053d811ad515e0e1fdb45f31}\label{mouse_8h_a51cd315c053d811ad515e0e1fdb45f31} 
+\index{mouse.h@{mouse.h}!send\_mouse\_command@{send\_mouse\_command}}
+\index{send\_mouse\_command@{send\_mouse\_command}!mouse.h@{mouse.h}}
+\doxysubsubsection{\texorpdfstring{send\_mouse\_command()}{send\_mouse\_command()}}
+{\footnotesize\ttfamily int() send\+\_\+mouse\+\_\+command (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{command }\end{DoxyParamCaption})}
+
+
+
+Sends a command to the mouse. 
+
+This function sends a specified command to the mouse.
+
+
+\begin{DoxyParams}{Parameters}
+{\em command} & The command byte to send to the mouse. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{mouse_8h_a096556d23f9016566c429ce2cb3df6fe}\label{mouse_8h_a096556d23f9016566c429ce2cb3df6fe} 
+\index{mouse.h@{mouse.h}!sync\_mouse@{sync\_mouse}}
+\index{sync\_mouse@{sync\_mouse}!mouse.h@{mouse.h}}
+\doxysubsubsection{\texorpdfstring{sync\_mouse()}{sync\_mouse()}}
+{\footnotesize\ttfamily void() sync\+\_\+mouse (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Synchronizes the mouse with the host. 
+
+This function synchronizes the mouse with the host, ensuring the mouse and host are properly aligned for communication. 

@@ -1,0 +1,114 @@
+\doxysection{sprite.\+h File Reference}
+\hypertarget{sprite_8h}{}\label{sprite_8h}\index{sprite.h@{sprite.h}}
+
+
+\doxylink{struct_sprite}{Sprite} handling for graphics display.  
+
+
+{\ttfamily \#include "{}video\+\_\+gr.\+h"{}}\newline
+{\ttfamily \#include "{}xpms.\+h"{}}\newline
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{struct_sprite}{Sprite}}
+\begin{DoxyCompactList}\small\item\em A structure representing a sprite. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{struct_sprite}{Sprite}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{sprite_8h_acb93792ebc27a32413e0b31624c6d9b1}{create\+\_\+sprite\+\_\+xpm}} (xpm\+\_\+map\+\_\+t sprite)
+\begin{DoxyCompactList}\small\item\em Creates a sprite from an XPM map. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{sprite_8h_a607cfeb4f019a84c346eb3bce9da0420}{destroy\+\_\+sprite}} (\mbox{\hyperlink{struct_sprite}{Sprite}} \texorpdfstring{$\ast$}{*}sprite)
+\begin{DoxyCompactList}\small\item\em Destroys a sprite and frees its resources. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{sprite_8h_a834200084177d31e41dd9b28754a3312}{setup\+\_\+sprites}} ()
+\begin{DoxyCompactList}\small\item\em Sets up the initial configuration for sprites. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{sprite_8h_a5c1d7c53c55140a16f9f6ff9d96fda04}{draw\+\_\+sprite\+\_\+xpm}} (\mbox{\hyperlink{struct_sprite}{Sprite}} \texorpdfstring{$\ast$}{*}sprite, int x, int y, uint8\+\_\+t \texorpdfstring{$\ast$}{*}framebuffer)
+\begin{DoxyCompactList}\small\item\em Draws a sprite at the specified coordinates on the framebuffer. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{sprite_8h_ae69390a045297bf7aa29fd523660f9aa}{unset\+\_\+sprites}} ()
+\begin{DoxyCompactList}\small\item\em Cleans up and unsets the sprite configuration. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{struct_sprite}{Sprite} handling for graphics display. 
+
+This file contains the definitions and functions for creating, destroying, and manipulating sprites in a graphical environment. 
+
+\doxysubsection{Function Documentation}
+\Hypertarget{sprite_8h_acb93792ebc27a32413e0b31624c6d9b1}\label{sprite_8h_acb93792ebc27a32413e0b31624c6d9b1} 
+\index{sprite.h@{sprite.h}!create\_sprite\_xpm@{create\_sprite\_xpm}}
+\index{create\_sprite\_xpm@{create\_sprite\_xpm}!sprite.h@{sprite.h}}
+\doxysubsubsection{\texorpdfstring{create\_sprite\_xpm()}{create\_sprite\_xpm()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_sprite}{Sprite}} \texorpdfstring{$\ast$}{*} create\+\_\+sprite\+\_\+xpm (\begin{DoxyParamCaption}\item[{xpm\+\_\+map\+\_\+t}]{sprite }\end{DoxyParamCaption})}
+
+
+
+Creates a sprite from an XPM map. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sprite} & The XPM map to create the sprite from. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the created sprite. 
+\end{DoxyReturn}
+\Hypertarget{sprite_8h_a607cfeb4f019a84c346eb3bce9da0420}\label{sprite_8h_a607cfeb4f019a84c346eb3bce9da0420} 
+\index{sprite.h@{sprite.h}!destroy\_sprite@{destroy\_sprite}}
+\index{destroy\_sprite@{destroy\_sprite}!sprite.h@{sprite.h}}
+\doxysubsubsection{\texorpdfstring{destroy\_sprite()}{destroy\_sprite()}}
+{\footnotesize\ttfamily void destroy\+\_\+sprite (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_sprite}{Sprite}} \texorpdfstring{$\ast$}{*}}]{sprite }\end{DoxyParamCaption})}
+
+
+
+Destroys a sprite and frees its resources. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sprite} & The sprite to be destroyed. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{sprite_8h_a5c1d7c53c55140a16f9f6ff9d96fda04}\label{sprite_8h_a5c1d7c53c55140a16f9f6ff9d96fda04} 
+\index{sprite.h@{sprite.h}!draw\_sprite\_xpm@{draw\_sprite\_xpm}}
+\index{draw\_sprite\_xpm@{draw\_sprite\_xpm}!sprite.h@{sprite.h}}
+\doxysubsubsection{\texorpdfstring{draw\_sprite\_xpm()}{draw\_sprite\_xpm()}}
+{\footnotesize\ttfamily int draw\+\_\+sprite\+\_\+xpm (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_sprite}{Sprite}} \texorpdfstring{$\ast$}{*}}]{sprite,  }\item[{int}]{x,  }\item[{int}]{y,  }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{framebuffer }\end{DoxyParamCaption})}
+
+
+
+Draws a sprite at the specified coordinates on the framebuffer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sprite} & The sprite to be drawn. \\
+\hline
+{\em x} & The x-\/coordinate where the sprite should be drawn. \\
+\hline
+{\em y} & The y-\/coordinate where the sprite should be drawn. \\
+\hline
+{\em framebuffer} & The framebuffer to draw the sprite on. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero on failure. 
+\end{DoxyReturn}
+\Hypertarget{sprite_8h_a834200084177d31e41dd9b28754a3312}\label{sprite_8h_a834200084177d31e41dd9b28754a3312} 
+\index{sprite.h@{sprite.h}!setup\_sprites@{setup\_sprites}}
+\index{setup\_sprites@{setup\_sprites}!sprite.h@{sprite.h}}
+\doxysubsubsection{\texorpdfstring{setup\_sprites()}{setup\_sprites()}}
+{\footnotesize\ttfamily void setup\+\_\+sprites (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Sets up the initial configuration for sprites. 
+
+This function should be called before using any other sprite-\/related functions. \Hypertarget{sprite_8h_ae69390a045297bf7aa29fd523660f9aa}\label{sprite_8h_ae69390a045297bf7aa29fd523660f9aa} 
+\index{sprite.h@{sprite.h}!unset\_sprites@{unset\_sprites}}
+\index{unset\_sprites@{unset\_sprites}!sprite.h@{sprite.h}}
+\doxysubsubsection{\texorpdfstring{unset\_sprites()}{unset\_sprites()}}
+{\footnotesize\ttfamily void unset\+\_\+sprites (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Cleans up and unsets the sprite configuration. 
+
+This function should be called to release any resources allocated for sprites. 

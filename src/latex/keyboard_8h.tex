@@ -1,0 +1,136 @@
+\doxysection{keyboard.\+h File Reference}
+\hypertarget{keyboard_8h}{}\label{keyboard_8h}\index{keyboard.h@{keyboard.h}}
+
+
+Functions for handling keyboard interrupts and commands.  
+
+
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include "{}i8042.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int() \mbox{\hyperlink{keyboard_8h_a02884ada1971dbade466081413210b18}{kbc\+\_\+subscribe\+\_\+int}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}bit\+\_\+no)
+\begin{DoxyCompactList}\small\item\em Subscribes to keyboard interrupts. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{keyboard_8h_a1102381e6a9e876e05dd78c58ccb5673}{kbc\+\_\+unsubscribe\+\_\+int}} ()
+\begin{DoxyCompactList}\small\item\em Unsubscribes from keyboard interrupts. \end{DoxyCompactList}\item 
+void() \mbox{\hyperlink{keyboard_8h_aea970a154161a35f6894898a092ed70a}{kbc\+\_\+ih}} ()
+\begin{DoxyCompactList}\small\item\em Keyboard interrupt handler. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{keyboard_8h_a2c8cf980644116f36a3a37aaf46302b0}{read\+\_\+command\+\_\+output}} (uint8\+\_\+t port, uint8\+\_\+t \texorpdfstring{$\ast$}{*}output)
+\begin{DoxyCompactList}\small\item\em Reads a command output from the specified port. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{keyboard_8h_a266bf0c864e8fcee52c5c6c79f58d367}{write\+\_\+command\+\_\+output}} (uint8\+\_\+t port, uint8\+\_\+t commandbyte)
+\begin{DoxyCompactList}\small\item\em Writes a command byte to the specified port. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{keyboard_8h_af4d50fbc694f011a168a27d61eb3e594}{enable\+\_\+keyboard\+\_\+interrupts}} ()
+\begin{DoxyCompactList}\small\item\em Enables keyboard interrupts. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Functions for handling keyboard interrupts and commands. 
+
+This file contains the function declarations for subscribing to keyboard interrupts, handling keyboard interrupts, and reading/writing commands to the i8042 keyboard controller. 
+
+\doxysubsection{Function Documentation}
+\Hypertarget{keyboard_8h_af4d50fbc694f011a168a27d61eb3e594}\label{keyboard_8h_af4d50fbc694f011a168a27d61eb3e594} 
+\index{keyboard.h@{keyboard.h}!enable\_keyboard\_interrupts@{enable\_keyboard\_interrupts}}
+\index{enable\_keyboard\_interrupts@{enable\_keyboard\_interrupts}!keyboard.h@{keyboard.h}}
+\doxysubsubsection{\texorpdfstring{enable\_keyboard\_interrupts()}{enable\_keyboard\_interrupts()}}
+{\footnotesize\ttfamily int() enable\+\_\+keyboard\+\_\+interrupts (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Enables keyboard interrupts. 
+
+This function enables keyboard interrupts by setting the appropriate bits in the command byte.
+
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{keyboard_8h_aea970a154161a35f6894898a092ed70a}\label{keyboard_8h_aea970a154161a35f6894898a092ed70a} 
+\index{keyboard.h@{keyboard.h}!kbc\_ih@{kbc\_ih}}
+\index{kbc\_ih@{kbc\_ih}!keyboard.h@{keyboard.h}}
+\doxysubsubsection{\texorpdfstring{kbc\_ih()}{kbc\_ih()}}
+{\footnotesize\ttfamily void() kbc\+\_\+ih (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Keyboard interrupt handler. 
+
+This function is the interrupt handler for keyboard interrupts. It should be called whenever a keyboard interrupt occurs. \Hypertarget{keyboard_8h_a02884ada1971dbade466081413210b18}\label{keyboard_8h_a02884ada1971dbade466081413210b18} 
+\index{keyboard.h@{keyboard.h}!kbc\_subscribe\_int@{kbc\_subscribe\_int}}
+\index{kbc\_subscribe\_int@{kbc\_subscribe\_int}!keyboard.h@{keyboard.h}}
+\doxysubsubsection{\texorpdfstring{kbc\_subscribe\_int()}{kbc\_subscribe\_int()}}
+{\footnotesize\ttfamily int() kbc\+\_\+subscribe\+\_\+int (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{bit\+\_\+no }\end{DoxyParamCaption})}
+
+
+
+Subscribes to keyboard interrupts. 
+
+This function subscribes to keyboard interrupts and enables notifications via the bit number specified.
+
+
+\begin{DoxyParams}{Parameters}
+{\em bit\+\_\+no} & Pointer to a variable to store the bit number to be set in the interrupt mask upon an interrupt. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{keyboard_8h_a1102381e6a9e876e05dd78c58ccb5673}\label{keyboard_8h_a1102381e6a9e876e05dd78c58ccb5673} 
+\index{keyboard.h@{keyboard.h}!kbc\_unsubscribe\_int@{kbc\_unsubscribe\_int}}
+\index{kbc\_unsubscribe\_int@{kbc\_unsubscribe\_int}!keyboard.h@{keyboard.h}}
+\doxysubsubsection{\texorpdfstring{kbc\_unsubscribe\_int()}{kbc\_unsubscribe\_int()}}
+{\footnotesize\ttfamily int() kbc\+\_\+unsubscribe\+\_\+int (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Unsubscribes from keyboard interrupts. 
+
+This function unsubscribes from keyboard interrupts.
+
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{keyboard_8h_a2c8cf980644116f36a3a37aaf46302b0}\label{keyboard_8h_a2c8cf980644116f36a3a37aaf46302b0} 
+\index{keyboard.h@{keyboard.h}!read\_command\_output@{read\_command\_output}}
+\index{read\_command\_output@{read\_command\_output}!keyboard.h@{keyboard.h}}
+\doxysubsubsection{\texorpdfstring{read\_command\_output()}{read\_command\_output()}}
+{\footnotesize\ttfamily int() read\+\_\+command\+\_\+output (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{port,  }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{output }\end{DoxyParamCaption})}
+
+
+
+Reads a command output from the specified port. 
+
+This function reads a command output from the specified port and stores it in the output variable.
+
+
+\begin{DoxyParams}{Parameters}
+{\em port} & The port to read the command output from. \\
+\hline
+{\em output} & Pointer to a variable to store the read output. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{keyboard_8h_a266bf0c864e8fcee52c5c6c79f58d367}\label{keyboard_8h_a266bf0c864e8fcee52c5c6c79f58d367} 
+\index{keyboard.h@{keyboard.h}!write\_command\_output@{write\_command\_output}}
+\index{write\_command\_output@{write\_command\_output}!keyboard.h@{keyboard.h}}
+\doxysubsubsection{\texorpdfstring{write\_command\_output()}{write\_command\_output()}}
+{\footnotesize\ttfamily int() write\+\_\+command\+\_\+output (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{port,  }\item[{uint8\+\_\+t}]{commandbyte }\end{DoxyParamCaption})}
+
+
+
+Writes a command byte to the specified port. 
+
+This function writes a command byte to the specified port.
+
+
+\begin{DoxyParams}{Parameters}
+{\em port} & The port to write the command byte to. \\
+\hline
+{\em commandbyte} & The command byte to write. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
