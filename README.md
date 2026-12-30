@@ -1,18 +1,28 @@
 # Intergalactic Intruders
 
-An arcade-style space shooter written in C for the FEUP Computer Laboratory course. Move the ship around asteroids and shoot enemies to earn points.
+A Space Invaders-inspired arcade game developed in C for the Computer Laboratory (LCOM) course at FEUP. Pilot a spaceship, dodge indestructible asteroids and shoot down aliens as the difficulty increases.
 
 **Team** · Gabriel Moura, Tiago Sousa, Lucas Alfonsi, and Miguel Sousa.
 
 ## Key Features
 
-- **Interrupt-driven input** reads keyboard and mouse events through the course’s MINIX device interfaces.
-- **Timer-driven gameplay** uses hardware timer events for frame updates and enemy spawning.
-- **Low-level rendering** draws XPM sprites and the HUD through a VBE graphics mode. [Device code](src/devices/) · [Game code](src/game/)
+- **Interrupt-driven input:** keyboard and mouse hardware notifications control the ship, menu and projectiles.
+- **Timer-driven gameplay:** a 60 Hz timer drives enemy spawning, projectile movement, collisions, and score-dependent difficulty.
+- **Low-level graphics:** VBE video mode `0x115`, mapped video memory, double buffering and XPM sprites render the game and HUD.
+- **Game states:** start menu, rules screen, gameplay and game-over screen with the final score.
 
-## Run in the course VM
+## Project Structure
 
-The project depends on the FEUP LCOM MINIX image with LCF and `minix.lcom.mk`. In that environment, run:
+| Path | Purpose |
+| --- | --- |
+| [src/main.c](src/main.c) | LCF entry point and hardware interrupt loop |
+| [src/devices/](src/devices/) | Keyboard, mouse, timer and graphics interfaces |
+| [src/game/](src/game/) | Game logic, sprite management and rendering |
+| [src/xpms/](src/xpms/) | Game artwork and UI assets |
+
+## Run in the Course VM
+
+The project requires the FEUP LCOM MINIX environment with the LCF library and `minix.lcom.mk`. The original source also uses the course VM's shared project path for trace and output logs. In that environment, run:
 
 ```bash
 cd src
@@ -20,6 +30,10 @@ make
 lcom_run proj
 ```
 
-Use the left mouse button to choose **Start Game** or **Rules**. Move with **WASD** and click the left mouse button to shoot. **Esc** returns to the prior screen or exits, depending on the current screen.
+Select **Start Game** or **Rules** using the left mouse button. Move with **WASD** and click the left mouse button to shoot. Press **Esc** to return from the rules screen or quit the game.
 
-The [project report](doc/Intergalactic%20Intruders%20Relat%C3%B3rio.pdf) includes screenshots and describes the device interfaces. [Generated API documentation](src/html/index.html) is also included.
+Avoid asteroids (+50 points for each passed) and destroy aliens (+100 points). A collision ends the current game. This is an educational MINIX application, not a standalone executable for ordinary Linux, macOS or Windows; the build was not re-run outside its course environment.
+
+## Documentation
+
+The [project report](doc/Intergalactic%20Intruders%20Relat%C3%B3rio.pdf) includes screenshots, device interfaces and implementation details. The [generated Doxygen documentation](src/html/index.html) describes the source APIs.
